@@ -1,9 +1,10 @@
 import {TransportEx} from './serialex.js'
 import {CustomReset, ESPLoader} from 'esptool-js'
-import {sleep} from 'esptool-js/lib/util.js'
 import {Passthrough} from './passthrough.js'
 import CryptoJS from 'crypto-js'
 import {MismatchError, WrongMCU} from "./error.js";
+
+const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms))
 
 export class ESPFlasher {
     constructor(device, type, method, config, options, firmwareUrl, term) {
